@@ -40,7 +40,6 @@ public class AutomanagerApplication {
 
         @Override
         public void run(ApplicationArguments args) throws Exception {
-            // --- Cliente inicial ---
             Calendar calendario = Calendar.getInstance();
             calendario.set(2002, 05, 15);
 
@@ -48,7 +47,7 @@ public class AutomanagerApplication {
             cliente.setNome("Pedro Alcantara de Braganca e Bourbon");
             cliente.setDataCadastro(Calendar.getInstance().getTime());
             cliente.setDataNascimento(calendario.getTime());
-            cliente.setNomeSocial("Dom Pedro");
+            cliente.setNomeSocial("Duque de coxinhas");
 
             Telefone telefone = new Telefone();
             telefone.setDdd("21");
