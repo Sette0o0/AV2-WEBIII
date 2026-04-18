@@ -12,59 +12,83 @@ import org.springframework.stereotype.Component;
 import com.autobots.automanager.entidades.Cliente;
 import com.autobots.automanager.entidades.Documento;
 import com.autobots.automanager.entidades.Endereco;
+import com.autobots.automanager.entidades.Servico;
 import com.autobots.automanager.entidades.Telefone;
+import com.autobots.automanager.entidades.Veiculo;
 import com.autobots.automanager.repositorios.ClienteRepositorio;
+import com.autobots.automanager.repositorios.ServicoRepositorio;
+import com.autobots.automanager.repositorios.VeiculoRepositorio;
 
 @SpringBootApplication
 public class AutomanagerApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(AutomanagerApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(AutomanagerApplication.class, args);
+    }
 
-	@Component
-	public static class Runner implements ApplicationRunner {
-		@Autowired
-		public ClienteRepositorio repositorio;
+    @Component
+    public static class Runner implements ApplicationRunner {
 
-		@Override
-		public void run(ApplicationArguments args) throws Exception {
-			Calendar calendario = Calendar.getInstance();
-			calendario.set(2002, 05, 15);
+        @Autowired
+        public ClienteRepositorio clienteRepositorio;
 
-			Cliente cliente = new Cliente();
-			cliente.setNome("Pedro AlcÃ¢ntara de BraganÃ§a e Bourbon");
-			cliente.setDataCadastro(Calendar.getInstance().getTime());
-			cliente.setDataNascimento(calendario.getTime());
-			cliente.setNomeSocial("Dom Pedro");
+        @Autowired
+        public VeiculoRepositorio veiculoRepositorio;
 
-			Telefone telefone = new Telefone();
-			telefone.setDdd("21");
-			telefone.setNumero("981234576");
-			cliente.getTelefones().add(telefone);
+        @Autowired
+        public ServicoRepositorio servicoRepositorio;
 
-			Endereco endereco = new Endereco();
-			endereco.setEstado("Rio de Janeiro");
-			endereco.setCidade("Rio de Janeiro");
-			endereco.setBairro("Copacabana");
-			endereco.setRua("Avenida AtlÃ¢ntica");
-			endereco.setNumero("1702");
-			endereco.setCodigoPostal("22021001");
-			endereco.setInformacoesAdicionais("Hotel Copacabana palace");
-			cliente.setEndereco(endereco);
+        @Override
+        public void run(ApplicationArguments args) throws Exception {
+            // --- Cliente inicial ---
+            Calendar calendario = Calendar.getInstance();
+            calendario.set(2002, 05, 15);
 
-			Documento rg = new Documento();
-			rg.setTipo("RG");
-			rg.setNumero("1500");
+            Cliente cliente = new Cliente();
+            cliente.setNome("Pedro Alcantara de Braganca e Bourbon");
+            cliente.setDataCadastro(Calendar.getInstance().getTime());
+            cliente.setDataNascimento(calendario.getTime());
+            cliente.setNomeSocial("Dom Pedro");
 
-			Documento cpf = new Documento();
-			cpf.setTipo("RG");
-			cpf.setNumero("00000000001");
+            Telefone telefone = new Telefone();
+            telefone.setDdd("21");
+            telefone.setNumero("981234576");
+            cliente.getTelefones().add(telefone);
 
-			cliente.getDocumentos().add(rg);
-			cliente.getDocumentos().add(cpf);
+            Endereco endereco = new Endereco();
+            endereco.setEstado("Rio de Janeiro");
+            endereco.setCidade("Rio de Janeiro");
+            endereco.setBairro("Copacabana");
+            endereco.setRua("Avenida Atlantica");
+            endereco.setNumero("1702");
+            endereco.setCodigoPostal("22021001");
+            endereco.setInformacoesAdicionais("Hotel Copacabana Palace");
+            cliente.setEndereco(endereco);
 
-			repositorio.save(cliente);
-		}
-	}
+            Documento rg = new Documento();
+            rg.setTipo("RG");
+            rg.setNumero("1500");
+
+            Documento cpf = new Documento();
+            cpf.setTipo("CPF");
+            cpf.setNumero("00000000001");
+
+            cliente.getDocumentos().add(rg);
+            cliente.getDocumentos().add(cpf);
+            clienteRepositorio.save(cliente);
+
+            Veiculo veiculo = new Veiculo();
+            veiculo.setMarca("Volkswagen");
+            veiculo.setModelo("Gol");
+            veiculo.setPlaca("ABC-1234");
+            veiculo.setAno(2020);
+            veiculoRepositorio.save(veiculo);
+
+            Servico servico = new Servico();
+            servico.setNome("Troca de Oleo");
+            servico.setDescricao("Troca completa de oleo do motor");
+            servico.setPreco(150.00);
+            servicoRepositorio.save(servico);
+        }
+    }
 }
